@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0" />
+  <title>DIY Headlight Restoration</title>
+  <style>
+    :root {
+      --bg-outer: #050505;
+      --bg-frame: #0c0c0e;
+      --card-bg: #16161a;
+      --card-border: #2a2a32;
+      --text-main: #f4f4f5;
+      --text-muted: #9ca3af;
+      --orange: #f97316;
+      --orange-bright: #fb923c;
+      --orange-glow: rgba(249, 115, 22, 0.25);
+    }
+
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+    body {
+      margin: 0;
+      min-height: 100svh;
+      background: var(--bg-outer);
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      color: var(--text-main);
+    }
+
+    /* Locks the visible page to a 9:16 vertical mobile frame */
+    .frame {
+      position: relative;
+      width: min(100vw, calc(100svh * 9 / 16));
+      min-height: 100svh;
+      background:
+        radial-gradient(circle at 50% -10%, rgba(249, 115, 22, 0.14), transparent 55%),
+        var(--bg-frame);
+      padding: 28px 18px 26px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      overflow: hidden;
+      border-left: 1px solid #1c1c21;
+      border-right: 1px solid #1c1c21;
+    }
+
+    /* Entrance Animations */
+    @keyframes fadeUp {
+      from {
+        opacity: 0;
+        transform: translateY(18px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes pulseGlow {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(249, 115, 22, 0.28), 0 12px 30px rgba(0, 0, 0, 0.5); }
+      50% { box-shadow: 0 0 22px 2px rgba(249, 115, 22, 0.22), 0 12px 30px rgba(0, 0, 0, 0.5); }
+    }
+
+    @keyframes sheen {
+      0% { left: -100%; }
+      25%, 100% { left: 160%; }
+    }
+
+    /* Header */
+    .hero {
+      text-align: center;
+      padding: 4px 4px 6px;
+      animation: fadeUp 0.6s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    .eyebrow {
+      display: inline-block;
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 1.4px;
+      text-transform: uppercase;
+      color: var(--orange-bright);
+      background: rgba(249, 115, 22, 0.1);
+      border: 1px solid rgba(249, 115, 22, 0.35);
+      padding: 5px 12px;
+      border-radius: 999px;
+      margin-bottom: 12px;
+    }
+
+    h1 {
+      margin: 0 0 8px;
+      font-size: 1.5rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      line-height: 1.15;
+    }
+
+    .sub {
+      margin: 0;
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      line-height: 1.45;
+    }
+
+    /* Cards */
+    .card {
+      position: relative;
+      background: linear-gradient(180deg, #1b1b20 0%, var(--card-bg) 100%);
+      border: 1px solid var(--card-border);
+      border-radius: 16px;
+      padding: 18px;
+      opacity: 0;
+      animation: fadeUp 0.65s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+      transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+
+    .card.opt-1 { animation-delay: 0.12s; }
+    .card.opt-2 {
+      animation:
+        fadeUp 0.65s cubic-bezier(0.22, 1, 0.36, 1) 0.24s forwards,
+        pulseGlow 3.2s ease-in-out 1s infinite;
+      border-color: var(--orange);
+    }
+
+    .badge {
+      position: absolute;
+      top: -10px;
+      right: 16px;
+      background: var(--orange);
+      color: #09090b;
+      font-size: 0.65rem;
+      font-weight: 800;
+      letter-spacing: 0.8px;
+      text-transform: uppercase;
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+
+    .row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 4px;
+    }
+
+    .card-title {
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--text-main);
+    }
+
+    .price {
+      font-size: 1.45rem;
+      font-weight: 800;
+      color: var(--orange-bright);
+      letter-spacing: -0.02em;
+    }
+
+    .card-desc {
+      margin: 0 0 12px;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+
+    ul {
+      list-style: none;
+      margin: 0 0 16px;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    ul li {
+      position: relative;
+      padding-left: 18px;
+      font-size: 0.84rem;
+      line-height: 1.35;
+      color: #d4d4d8;
+    }
+
+    ul li::before {
+      content: "›";
+      position: absolute;
+      left: 0;
+      top: -1px;
+      color: var(--orange);
+      font-weight: 800;
+      font-size: 1rem;
+    }
+
+    /* Buttons */
+    .btn {
+      position: relative;
+      overflow: hidden;
+      display: block;
+      text-align: center;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 0.9rem;
+      letter-spacing: 0.01em;
+      padding: 13px 16px;
+      border-radius: 12px;
+      background: #27272a;
+      color: var(--text-main);
+      border: 1px solid #3f3f46;
+      transition: transform 0.15s ease, background 0.2s ease, border-color 0.2s ease;
+    }
+
+    .btn:active {
+      transform: scale(0.97);
+    }
+
+    .opt-2 .btn {
+      background: linear-gradient(135deg, #f97316 0%, #ea580c 100%);
+      color: #09090b;
+      border: none;
+      font-weight: 800;
+    }
+
+    /* Subtle animated light sweep on featured button */
+    .opt-2 .btn::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 45%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.35), transparent);
+      transform: skewX(-20deg);
+      animation: sheen 4s ease-in-out infinite;
+    }
+
+    /* Payment Pills & Footer */
+    .payments {
+      display: flex;
+      justify-content: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-top: auto;
+      padding-top: 8px;
+      opacity: 0;
+      animation: fadeUp 0.6s ease 0.38s forwards;
+    }
+
+    .pill {
+      font-size: 0.68rem;
+      font-weight: 600;
+      color: #a1a1aa;
+      background: #18181b;
+      border: 1px solid #27272a;
+      padding: 4px 10px;
+      border-radius: 6px;
+    }
+
+    .foot {
+      margin: 4px 0 0;
+      font-size: 0.72rem;
+      color: #71717a;
+      text-align: center;
+      line-height: 1.4;
+      opacity: 0;
+      animation: fadeUp 0.6s ease 0.45s forwards;
+    }
+  </style>
+</head>
+<body>
+  <main class="frame">
+    <header class="hero">
+      <span class="eyebrow">Instant Digital Access</span>
+      <h1>DIY Headlight Restoration</h1>
+      <p class="sub">One-time payment • Auto-redirect to Google Drive right after checkout</p>
+    </header>
+
+    <section class="card opt-1">
+      <div class="row">
+        <span class="card-title">Option 1: PDF Only</span>
+        <span class="price">₱299</span>
+      </div>
+      <p class="card-desc">Best if you already know basic DIY tools.</p>
+      <ul>
+        <li>Full step-by-step PDF blueprint</li>
+        <li>Sandpaper grits, masking &amp; UV sealant list</li>
+        <li>Direct download &amp; lifetime copy</li>
+      </ul>
+      <a class="btn" href="https://pm.link/YOUR-LINK/option-1">Pay Option 1 → Drive</a>
+    </section>
+
+    <section class="card opt-2">
+      <span class="badge">Most Popular</span>
+      <div class="row">
+        <span class="card-title">Option 2: PDF + Hub</span>
+        <span class="price">₱499</span>
+      </div>
+      <p class="card-desc">Complete walkthrough with visual proof.</p>
+      <ul>
+        <li>Everything inside Option 1</li>
+        <li>Unlisted video restoration demos</li>
+        <li>Cost calculator &amp; prep checklist sheet</li>
+      </ul>
+      <a class="btn" href="https://pm.link/YOUR-LINK/option-2">Pay Option 2 → Drive</a>
+    </section>
+
+    <div class="payments">
+      <span class="pill">GCash</span>
+      <span class="pill">Maya</span>
+      <span class="pill">QR Ph / InstaPay</span>
+    </div>
+
+    <p class="foot">Bookmark your Google Drive link once it opens after payment.</p>
+  </main>
+</body>
+</html>
