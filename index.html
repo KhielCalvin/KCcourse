@@ -8,7 +8,7 @@
     :root {
       --bg-outer: #050505;
       --bg-frame: #0c0c0e;
-      --card-bg: #16161a;
+      --card-bg: rgba(22, 22, 26, 0.9);
       --card-border: #2a2a32;
       --text-main: #f4f4f5;
       --text-muted: #9ca3af;
@@ -47,6 +47,25 @@
       border-right: 1px solid #1c1c21;
     }
 
+    /* Low-opacity background photo layer */
+    .frame::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background-image: url("IMG_8262.jpg");
+      background-size: cover;
+      background-position: center 35%;
+      opacity: 0.18; /* Change between 0.08 (very faint) and 0.30 (brighter) */
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    /* Keeps all text, cards, and buttons above the background photo */
+    .frame > * {
+      position: relative;
+      z-index: 1;
+    }
+
     /* Entrance Animations */
     @keyframes fadeUp {
       from {
@@ -83,7 +102,7 @@
       letter-spacing: 1.4px;
       text-transform: uppercase;
       color: var(--orange-bright);
-      background: rgba(249, 115, 22, 0.1);
+      background: rgba(249, 115, 22, 0.12);
       border: 1px solid rgba(249, 115, 22, 0.35);
       padding: 5px 12px;
       border-radius: 999px;
@@ -108,7 +127,9 @@
     /* Cards */
     .card {
       position: relative;
-      background: linear-gradient(180deg, #1b1b20 0%, var(--card-bg) 100%);
+      background: linear-gradient(180deg, rgba(27, 27, 32, 0.9) 0%, var(--card-bg) 100%);
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
       border: 1px solid var(--card-border);
       border-radius: 16px;
       padding: 18px;
@@ -251,7 +272,7 @@
       font-size: 0.68rem;
       font-weight: 600;
       color: #a1a1aa;
-      background: #18181b;
+      background: rgba(24, 24, 27, 0.9);
       border: 1px solid #27272a;
       padding: 4px 10px;
       border-radius: 6px;
