@@ -48,20 +48,19 @@
     }
 
     /* Low-opacity background photo layer */
-    .frame::before {
-      content: "";
+    .bg-photo {
       position: absolute;
       inset: 0;
-      background-image: url("IMG_8262.jpg");
-      background-size: cover;
-      background-position: center 35%;
-      opacity: 0.18; /* Change between 0.08 (very faint) and 0.30 (brighter) */
+      background:
+        linear-gradient(180deg, rgba(12, 12, 14, 0.72) 0%, rgba(12, 12, 14, 0.88) 100%),
+        url("./IMG_8263.jpeg") center 35% / cover no-repeat;
+      opacity: 0.35;
       pointer-events: none;
       z-index: 0;
     }
 
     /* Keeps all text, cards, and buttons above the background photo */
-    .frame > * {
+    .frame > :not(.bg-photo) {
       position: relative;
       z-index: 1;
     }
@@ -257,82 +256,3 @@
     }
 
     /* Payment Pills & Footer */
-    .payments {
-      display: flex;
-      justify-content: center;
-      gap: 8px;
-      flex-wrap: wrap;
-      margin-top: auto;
-      padding-top: 8px;
-      opacity: 0;
-      animation: fadeUp 0.6s ease 0.38s forwards;
-    }
-
-    .pill {
-      font-size: 0.68rem;
-      font-weight: 600;
-      color: #a1a1aa;
-      background: rgba(24, 24, 27, 0.9);
-      border: 1px solid #27272a;
-      padding: 4px 10px;
-      border-radius: 6px;
-    }
-
-    .foot {
-      margin: 4px 0 0;
-      font-size: 0.72rem;
-      color: #71717a;
-      text-align: center;
-      line-height: 1.4;
-      opacity: 0;
-      animation: fadeUp 0.6s ease 0.45s forwards;
-    }
-  </style>
-</head>
-<body>
-  <main class="frame">
-    <header class="hero">
-      <span class="eyebrow">Instant Digital Access</span>
-      <h1>DIY Headlight Restoration</h1>
-      <p class="sub">One-time payment • Auto-redirect to Google Drive right after checkout</p>
-    </header>
-
-    <section class="card opt-1">
-      <div class="row">
-        <span class="card-title">Option 1: PDF Only</span>
-        <span class="price">₱1234</span>
-      </div>
-      <p class="card-desc">Best if you already know basic DIY tools.</p>
-      <ul>
-        <li>Full step-by-step PDF blueprint</li>
-        <li>Sandpaper grits, masking &amp; UV sealant list</li>
-        <li>Direct download &amp; lifetime copy</li>
-      </ul>
-      <a class="btn" href="https://pm.link/YOUR-LINK/option-1">Pay Option 1 → Drive</a>
-    </section>
-
-    <section class="card opt-2">
-      <span class="badge">Most Popular</span>
-      <div class="row">
-        <span class="card-title">Option 2: PDF + Hub</span>
-        <span class="price">₱5678</span>
-      </div>
-      <p class="card-desc">Complete walkthrough with visual proof.</p>
-      <ul>
-        <li>Everything inside Option 1</li>
-        <li>Unlisted video restoration demos</li>
-        <li>Cost calculator &amp; prep checklist sheet</li>
-      </ul>
-      <a class="btn" href="https://pm.link/YOUR-LINK/option-2">Pay Option 2 → Drive</a>
-    </section>
-
-    <div class="payments">
-      <span class="pill">GCash</span>
-      <span class="pill">Maya</span>
-      <span class="pill">QR Ph / InstaPay</span>
-    </div>
-
-    <p class="foot">Bookmark your Google Drive link once it opens after payment.</p>
-  </main>
-</body>
-</html>
